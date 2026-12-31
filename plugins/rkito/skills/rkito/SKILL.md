@@ -1,7 +1,7 @@
 ---
 name: rkito
-description: Your rkito session. /rkito status, ls, resume, end, skills.
-argument-hint: "<verb> [arguments]  (status, ls, resume, end, skills)"
+description: Your rkito session. /rkito status, ls, resume, end, skills, login, logout.
+argument-hint: "<verb> [arguments]  (status, ls, resume, end, skills, login, logout)"
 disable-model-invocation: true
 allowed-tools: mcp__plugin_rkito_rkito__session_get, mcp__plugin_rkito_rkito__session_list, mcp__plugin_rkito_rkito__skill_get
 ---
@@ -16,12 +16,15 @@ Never ask for a session handle, a repository or a commit, and never pass `sessio
 | `ls` | `session_list` | none |
 | `resume <session>` | `session_resume` | `resume`: the session's handle |
 | `end [done \| handed_over \| abandoned] [<summary>]` | `session_end` | `outcome`: the word given, else `done`; `summary`: the text given, else a short summary of the work in this session |
+| `login` | none | none: Claude Code keeps the sign-in |
+| `logout` | none | none: Claude Code keeps the sign-in |
 | `skills [<SKL-n> \| request <source> [<why>]]` | `skill_get`, `skill_request` | A code: `skill_get` with `skill`. `request`: `skill_request` with `source` and `why`. None: the skills rkito offered this session (the skill offers notice on its first answer); no tool lists them |
 
 How to answer:
 
 - **No verb, `help` or a verb not in the table:** list the verbs above with one line each, and call nothing.
-- **`status`:** the session and its mode, the agent it is signed in as (`agent.name`; say nothing of it when it is missing or null, and never guess a name), its change intention and branch, unsaved drafts, the default authority, and what people left waiting. With no change intention, suggest `/chi ls` and `/chi go <name>`.
+- **`status`:** first who and where, one line each, each with its human-readable name, its id and its link (a Markdown link) where the answer has them, never guessing one: the organisation (`org.name`, `org.code`, `org.uid`, `org.url`; with no name yet, the id and that its name shows once rkito has it), the server (`server.url`), the agent it is signed in as (`agent.name`, `agent.uid`, `links.agent`; the person's own sign-in when `agent` is null; never guess a name), the session and its mode (`links.session`), its change intention and branch (`links.chi`). Then unsaved drafts, the default authority, and what people left waiting. With no change intention, suggest `/chi ls` and `/chi go <name>`.
+- **`login`, `logout`:** Claude Code holds the sign-in to rkito; no command or tool can start or clear it for you. Call nothing and give the steps. `login`: run `/mcp`, choose `plugin:rkito:rkito` and select **Authenticate**; the browser opens rkito's sign-in; then `/rkito status` shows who you are. `logout`: run `/mcp`, choose `plugin:rkito:rkito` and select **Clear authentication**; the next rkito call asks you to sign in again. Ending the session is `/rkito end`, which does not sign you out.
 - **`ls`:** a short table: handle, client, state, last seen, change intention.
 - **`resume`:** the session it moved to and its change intention. Later calls work in it.
 - **`end`:** the change intention stays; say so.

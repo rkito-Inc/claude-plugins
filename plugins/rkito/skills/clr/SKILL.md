@@ -24,7 +24,7 @@ Never ask for a session handle, a repository or a commit, and never pass `sessio
 How to answer:
 
 - **No verb, `help` or a verb not in the table:** list the verbs above with one line each, and call nothing.
-- **`find`:** say which authority answered (the answer's `authority.name`), then each resource with its code, title and type and one line on why it bears on the text, then the relationships between them. Keep the references, so `/clr get` and `/clr lenses` can use them.
+- **`find`:** say which authority answered (the answer's `authority.name`), then each resource with its code, title and type and one line on why it bears on the text, then the relationships between them. One answer can hold records of both of the organisation's authorities: rkito follows links one hop into the other ledger, and `_meta["io.contextretrievalprotocol/crp"].authorities` then lists them, the one asked first. Then group the resources under a heading per authority (its name, from each resource's `authority.name`), the one asked first, and show a relationship that joins two authorities under the first. When the answer is `partial`, give its gaps in a line each. Keep the references, so `/clr get` and `/clr lenses` can use them.
 - **`lenses`, `controls`:** each lens or control with its checklist, enforcement and criticality.
 - **`where`, `findings`, `concepts`** need a repository, which the plugin sends from git. Outside one, say so.
 - **A refusal:** give rkito's reason and its way out, in a line each.
