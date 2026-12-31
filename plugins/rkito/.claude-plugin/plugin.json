@@ -1,7 +1,7 @@
 {
   "name": "rkito",
   "displayName": "rkito",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Connects Claude Code to rkito, the design authority for your codebase: the rkito MCP server, the design-with-rkito working method, the /rkito, /ca, /clr and /chi commands, /rkito:start and /rkito:status, and hooks that keep design advice coming from rkito and have rkito check each write before it lands.",
   "author": {
     "name": "rkito",
