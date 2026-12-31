@@ -1,0 +1,22 @@
+{
+  "name": "rkito",
+  "displayName": "rkito",
+  "version": "0.9.0",
+  "description": "Connects Claude Code to rkito, the design authority for your codebase: the rkito MCP server, the design-with-rkito working method, the /rkito, /ca, /clr and /chi commands, /rkito:start and /rkito:status, and hooks that keep design advice coming from rkito and have rkito check each write before it lands.",
+  "author": {
+    "name": "rkito",
+    "url": "https://rkito.com"
+  },
+  "homepage": "https://rkito.com",
+  "repository": "https://github.com/rkito-Inc/claude-plugins",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["rkito", "design-authority", "architecture", "mcp"],
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "rkito MCP server URL",
+      "description": "Where the rkito MCP server lives. Leave the default unless rkito tells you otherwise.",
+      "default": "https://mcp-eng.rkito.com"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+---
+description: How to change the design with rkito. Use when designing a feature, changing architecture, adding or changing a service, interface, data model, event or dependency, weighing options, or starting work on a change intention (chi) or its branch.
+alwaysApply: false
+---
+
+# Changing the design with rkito
+
+A **change intention** is a reviewable set of design changes. Its name is the git branch to work on. Every design change goes into one, never straight into the design.
+
+## Move to the change intention
+
+- `chi_go` with its name (usually the current branch) moves the session to it. `chi_ls` lists the person's.
+- If `chi_go` answers `chi_not_found`, ask the person whether to create it with `chi_new`. Don't decide for them.
+- `chi_go` refuses while drafts are unsaved. Save them with `chi_commit` and a `message`, or set them aside with `chi_stash`. These cover rkito's own work, not the code: code stays in git.
+
+## Structural or small?
+
+A change is **structural** when it adds a service, a table, an interface or an event between parts, changes more than one part, or changes how they fit together. A **small** change stays inside one part and adds none of these: look at what rkito holds for it, then write the code. When unsure, treat it as structural or ask.
+
+## A structural change, in this order
+
+1. **Look.** `ledger_locate`, `ledger_describe`, `ledger_search`, `ledger_list_controls` and `ledger_list_findings` for the parts you will touch.
+2. **Explore.** Work out two or three ways to build it and send them with `explore_submit`: for each, the parts it touches, your own assessment of each lens that applies (`pass`, `fail` or `unsure`, and why), and what it gains and costs. Mark your `pick`. `explore_get` shows the facts rkito adds.
+3. **The person chooses.** Show the options and your pick, then stop and wait. Call `explore_choose` only with their choice and their reason.
+4. **Intent.** `intent_state` with the change in plain words, or `intent_get` if the chosen option already stated it. Answer rkito's questions with `intent_refine`. Ask the person those only they can answer.
+5. **Actions.** `actions_submit` with the planned changes. Fix each one rkito marks `blocked` or `beyond_design`. For `needs_decision`, ask the person.
+6. **Check.** `chi_check`. Fix what does not pass and check again.
+7. **Submit.** `chi_submit` with a `summary` for the reviewers.
+8. **Wait, then code.** People approve or return it in rkito; `chi_get` shows which. Write no code for a structural change until it is approved. If it is returned, change what they asked and submit again.
+
+Never call `chi_discard` unless the person asks.
+
+## In a plan
+
+End every plan with a short section headed **rkito**: the change intention and its branch, the design records that apply, the option the person chose, and the design changes the plan carries. Mark each step that changes the design. If rkito can't be reached, say so there.

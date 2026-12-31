@@ -1,0 +1,30 @@
+---
+description: rkito is the design authority for this codebase. When to ask it, and how to call its tools.
+alwaysApply: true
+---
+
+# rkito
+
+rkito is the design authority for this codebase. It holds the approved design and the rules that apply to it; it never writes code. Its tools come from the MCP server named `rkito`.
+
+## When to ask rkito
+
+- Before you suggest or make a design change: a new service, table, interface, event or dependency, or a change to how parts fit together. rkito is the only source for these. Don't base them on web search, other tools or general knowledge.
+- Before you plan work on a part of the code you have not looked up yet: `ledger_locate` with its paths says what it belongs to, and `ledger_list_controls` which policies, decision records, patterns and lenses apply.
+- When someone asks what a rule says or why it exists: `context_retrieve` with their question.
+- If rkito has no answer, say so and ask the person. Don't fill the gap yourself.
+
+Typo fixes, formatting and changes inside one part that add no interface, data or event need no design work in rkito.
+
+## Calling its tools
+
+- **Say where you work.** Nothing adds it for you here. On your first rkito call, and again after the commit or branch changes, pass `workspace` with `repo` (owner/name, from `git remote get-url origin`), `commit` (`git rev-parse HEAD`) and `branch` (`git branch --show-current`). rkito needs it to find the code's part of the design.
+- **Leave `session` out.** rkito opens a session on the first call and later calls work in it.
+- **Read the notices** in each answer: they carry the steering that applies and what people left waiting for you.
+- **A refusal** comes with a reason and a way out. Tell the person both. Don't work around it.
+- **Sign-in.** If the tools are missing or ask for sign-in, ask the person to connect the `rkito` server in the MCP settings. Never ask for tokens or codes.
+- **Waiting for approval.** If rkito says this agent waits for an approver, tell the person and stop calling rkito. Someone in their organisation has to approve it.
+
+## Finishing
+
+At natural stopping points call `session_checkpoint` with a short `summary` and the `commit`. When the work is done or handed over, call `session_end` with an `outcome` (`done`, `handed_over` or `abandoned`) and a `summary`.

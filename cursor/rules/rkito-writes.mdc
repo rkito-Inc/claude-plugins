@@ -1,0 +1,20 @@
+---
+description: Ask rkito to check each write made inside a change intention.
+alwaysApply: true
+---
+
+# Checking writes with rkito
+
+This applies when the session is on a change intention (`session_get` shows it). Without one, writes need no check.
+
+Nothing here stops a write rkito has not checked, so keeping to this is up to you.
+
+1. **Before you write or edit a file**, call `work_check` with the repository-relative `paths`, the change as a unified `diff`, and `guardMode`: the word in `.rkito/guard-mode` if that file exists, else `guarded`. Do it for each write, new files included.
+2. **`pass`:** make exactly that write. Then call `work_check_outcome` with the `check` and `outcome` `landed`.
+3. **`held`:** a lens fails. Don't write it. Change it the way the reasons say, check the new version and write that one. Record the held check as `fixed`. Tell the person briefly what you changed and why.
+4. **`blocked`:** the path is outside the change intention. Don't write it. Tell the person what you wanted to change and why, and offer to propose a scope change or to leave it.
+5. **No verdict**, because rkito can't be reached or refuses: say so, and let the person decide whether to write it unchecked. When the guard mode is `strict`, don't write it.
+
+In `advisory` mode you may write first and check right after; nothing is blocked.
+
+Never get around a check with another tool, the shell or another file, and never change `.rkito/guard-mode`: it is the person's.

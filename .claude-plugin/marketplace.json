@@ -1,0 +1,21 @@
+{
+  "name": "rkito",
+  "owner": {
+    "name": "rkito",
+    "url": "https://rkito.com"
+  },
+  "description": "rkito's Claude Code plugins: connect Claude Code to rkito, the design authority for your codebase.",
+  "plugins": [
+    {
+      "name": "rkito",
+      "source": "./plugins/rkito",
+      "description": "Connects Claude Code to rkito: the rkito MCP server, the design-with-rkito working method, the /rkito, /ca, /clr and /chi commands, /rkito:start and /rkito:status, and hooks that keep design advice coming from rkito.",
+      "category": "design",
+      "tags": [
+        "design-authority",
+        "architecture",
+        "mcp"
+      ]
+    }
+  ]
+}
